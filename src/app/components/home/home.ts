@@ -28,7 +28,7 @@ export class Home {
         : 'assets/files/Antonio_Kramsky_Resume.pdf';
     const link = document.createElement('a');
     link.href = resumeUrl;
-    link.download = `resume_${language}.pdf`;
+    link.download = `Antonio_Kramsky.pdf`;
     link.click();
   }
 
