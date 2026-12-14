@@ -89,5 +89,10 @@
         }
       }
     }
+  },
+  "chat": {
+    "send": "Enviar",
+    "placeholder": "Escribe tu mensaje aquí...",
+    "response": "Gracias por tu mensaje. ¿En qué puedo ayudarte?"
   }
 }
