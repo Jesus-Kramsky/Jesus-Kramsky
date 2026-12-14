@@ -96,6 +96,11 @@ export class Information {
       ],
     },
     {
+      id: 'talkwithme',
+      label: 'information.sections.talkwithme.label',
+      options: [],
+    },
+    {
       id: 'aptitudes',
       label: 'information.sections.skills.label',
       options: [

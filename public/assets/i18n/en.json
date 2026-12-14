@@ -55,6 +55,9 @@
           "backend": { "label": "Backend", "detail": ".NET \n\n Node.js \n\n Express \n\n NestJS" }
         }
       },
+      "talkwithme": {
+        "label": "Talk with me"
+      },
       "skills": {
         "label": "Skills",
         "options": {

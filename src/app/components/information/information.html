@@ -6,7 +6,7 @@
     <div class="section-menu flex flex-row flex-4 border-r border-gray-300 p-4">
       <div class="flex-1 column-menu">
         <ul class="list-disc list-inside">
-          @for (section of sections.slice(0, 3); track section.id) {
+          @for (section of sections.slice(0, 4); track section.id) {
             <li
               class="cursor-pointer"
               [class.font-bold]="selectedSection === section.id"
@@ -19,7 +19,7 @@
       </div>
       <div class="flex-1">
         <ul class="list-disc list-inside">
-          @for (section of sections.slice(3); track section.id) {
+          @for (section of sections.slice(4); track section.id) {
             <li
               class="cursor-pointer"
               [class.font-bold]="selectedSection === section.id"
@@ -37,21 +37,27 @@
   </div>
 
   <div class="flex flex-row border border-gray-300 overflow-hidden bg-[#112651]">
-    <div class="options-list flex-1 border-r border-gray-300 p-4">
-      <ul class="list-disc list-inside">
-        @for (option of currentOptions(); track option.id) {
-          <li
-            class="cursor-pointer"
-            [class.font-bold]="selectedOption === option.id"
-            (click)="selectOption(option.id)"
-          >
-            {{ option.label | translate }}
-          </li>
-        }
-      </ul>
-    </div>
-    <div class="options-detail flex-4 p-4 whitespace-pre-line">
-      {{ currentDetail() | translate }}
-    </div>
+    @if (selectedSection === 'talkwithme') {
+      <div class="chat-panel flex-1 p-4">
+        <!-- Chat component will be rendered here. -->
+      </div>
+    } @else {
+      <div class="options-list flex-1 border-r border-gray-300 p-4">
+        <ul class="list-disc list-inside">
+          @for (option of currentOptions(); track option.id) {
+            <li
+              class="cursor-pointer"
+              [class.font-bold]="selectedOption === option.id"
+              (click)="selectOption(option.id)"
+            >
+              {{ option.label | translate }}
+            </li>
+          }
+        </ul>
+      </div>
+      <div class="options-detail flex-4 p-4 whitespace-pre-line">
+        {{ currentDetail() | translate }}
+      </div>
+    }
   </div>
 </div>
