@@ -1,5 +1,6 @@
 import { Component, EventEmitter, Output } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
+import { Chat } from '../chat/chat';
 
 type InfoOption = {
   id: string;
@@ -15,7 +16,7 @@ type InfoSection = {
 
 @Component({
   selector: 'app-information',
-  imports: [TranslatePipe],
+  imports: [TranslatePipe, Chat],
   templateUrl: './information.html',
   styleUrl: './information.scss',
 })
