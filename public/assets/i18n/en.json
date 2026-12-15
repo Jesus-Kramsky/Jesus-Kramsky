@@ -93,6 +93,7 @@
   "chat": {
     "send": "Send",
     "placeholder": "Write your message here...",
-    "response": "Thanks for your message. How can I help?"
+    "response": "Thanks for your message. How can I help?",
+    "error": "Could not get a response. Please try again."
   }
 }
