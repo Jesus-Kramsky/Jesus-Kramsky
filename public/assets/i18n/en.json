@@ -55,6 +55,9 @@
           "backend": { "label": "Backend", "detail": ".NET \n\n Node.js \n\n Express \n\n NestJS" }
         }
       },
+      "talkwithme": {
+        "label": "Talk with me"
+      },
       "skills": {
         "label": "Skills",
         "options": {
@@ -86,5 +89,12 @@
         }
       }
     }
+  },
+  "chat": {
+    "send": "Send",
+    "placeholder": "Write your message here...",
+    "processing": "Processing request",
+    "response": "Thanks for your message. How can I help?",
+    "error": "Could not get a response. Please try again."
   }
 }

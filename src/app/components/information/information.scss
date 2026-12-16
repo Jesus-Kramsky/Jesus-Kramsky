@@ -17,6 +17,10 @@ li {
   object-fit: cover;
 }
 
+.chat-panel {
+  min-height: 220px;
+}
+
 @media (max-width: 768px) {
   .section-menu {
     flex-direction: column;
