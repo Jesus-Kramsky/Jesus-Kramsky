@@ -16,6 +16,20 @@
           </div>
         </div>
       }
+      @if (isSending()) {
+        <div class="chat-row chat-row-assistant">
+          <div
+            class="chat-bubble chat-bubble-assistant typing-indicator"
+            role="status"
+            aria-live="polite"
+            [attr.aria-label]="'chat.processing' | translate"
+          >
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
+          </div>
+        </div>
+      }
     </div>
 
     <div class="chat-input flex items-center gap-2 p-4">
@@ -31,6 +45,7 @@
       <button
         type="button"
         (click)="sendMessage(message)"
+        [disabled]="isSending()"
         class="px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600"
       >
         {{ 'chat.send' | translate }}

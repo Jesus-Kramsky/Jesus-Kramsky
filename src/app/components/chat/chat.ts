@@ -1,6 +1,7 @@
-import { Component, inject } from '@angular/core';
-import { TranslatePipe } from '@ngx-translate/core';
+import { Component, inject, signal } from '@angular/core';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { HttpClient } from '@angular/common/http';
+import { finalize } from 'rxjs';
 
 @Component({
   selector: 'app-chat',
@@ -10,38 +11,36 @@ import { HttpClient } from '@angular/common/http';
 })
 export class Chat {
   message = '';
+  readonly isSending = signal(false);
   readonly messages: ChatMessage[] = [];
   private readonly http = inject(HttpClient);
+  translate = inject(TranslateService);
 
   sendMessage(message: string) {
     const text = message.trim();
-    if (!text) {
+    if (!text || this.isSending()) {
       return;
     }
 
     this.messages.push({ text, sender: 'user' });
     this.message = '';
-
+    this.isSending.set(true);
     this.http
-      .post<ChatResponse | string>('https://mypersonalchat.vercel.app/api/chat', {
+      .post<ChatResponse>('https://jesus-kramsky-my-personal-chat.vercel.app/api/chat', {
         message: text,
+        lang: this.translate.currentLang(),
       })
+      .pipe(finalize(() => this.isSending.set(false)))
       .subscribe({
-        next: (response) => {
-          const assistantText =
-            typeof response === 'string'
-              ? response
-              : (response.response ?? response.reply ?? response.message ?? response.text);
-
-          if (assistantText) {
-            this.messages.push({ text: assistantText, sender: 'assistant' });
-          }
+        next: (res) => {
+          const reply = res.response || res.reply || res.message || res.text || '';
+          this.messages.push({ text: reply, sender: 'assistant' });
         },
-        error: () => {
+        error: (err) => {
+          console.error('Error sending message:', err);
           this.messages.push({
-            text: 'chat.error',
+            text: 'Error sending message. Please try again.',
             sender: 'assistant',
-            translated: true,
           });
         },
       });
